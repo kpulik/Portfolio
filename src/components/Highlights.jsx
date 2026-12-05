@@ -1,4 +1,4 @@
-import { contributions, projects } from '../portfolio'
+import { projects } from '../portfolio'
 import { splitName } from '../lib/text'
 
 // Everything here is the first sentence of an existing entry in portfolio.js, unedited.
@@ -7,7 +7,7 @@ const firstSentence = (text) => {
   return i === -1 ? text : text.slice(0, i + 1)
 }
 
-const PROJECT_PREFIXES = ['AutoSIEM', 'Security Toolkit API', 'Toyota']
+const PROJECT_PREFIXES = ['AutoSIEM', 'ATLAS', 'Model Store', 'Toyota']
 
 const Highlights = () => {
   const picks = PROJECT_PREFIXES.map((prefix) => projects.find((p) => p.name.startsWith(prefix)))
@@ -16,18 +16,12 @@ const Highlights = () => {
       key: p.name,
       title: splitName(p.name)[0],
       text: firstSentence(p.description),
-      link: p.sourceCode ? { label: 'Source code', href: p.sourceCode } : { label: 'Read more', href: '#work' },
+      link: p.livePreview
+        ? { label: p.previewLabel || 'Demo', href: p.livePreview }
+        : p.sourceCode
+          ? { label: 'Source code', href: p.sourceCode }
+          : { label: 'Read more', href: '#work' },
     }))
-
-  const merged = contributions.find((c) => c.prNumber)
-  if (merged) {
-    picks.push({
-      key: merged.pr,
-      title: splitName(merged.project)[0],
-      text: firstSentence(merged.description),
-      link: { label: `Pull request #${merged.prNumber}`, href: merged.pr },
-    })
-  }
 
   return (
     <section className='band' aria-labelledby='picks-h'>

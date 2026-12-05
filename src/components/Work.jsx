@@ -7,9 +7,10 @@ const GROUPS = [
   {
     title: 'Security and systems',
     open: true,
-    prefixes: ['AutoSIEM', 'Security Toolkit API', 'Toyota', 'Secure Home Lab'],
+    prefixes: ['AutoSIEM', 'ATLAS', 'Toyota'],
   },
-  { title: 'Software tools', prefixes: ['GroupUs', 'VaultChat', 'AI Dev Utility'] },
+  { title: 'Local AI', open: true, prefixes: ['Model Store', 'VaultChat', 'AI Dev Utility'] },
+  { title: 'Software tools', prefixes: ['GroupUs', 'Security Toolkit API', 'Secure Home Lab'] },
   {
     title: 'Machine learning',
     prefixes: ['Breast Cancer', 'Handwritten Digit', 'Diabetes', 'Transformer', 'Automotive Drowsiness'],
@@ -50,9 +51,10 @@ const Work = () => {
                       </summary>
                       <div className='p-body'>
                         <p>{p.description}</p>
-                        {p.sourceCode && (
+                        {(p.sourceCode || p.livePreview) && (
                           <p className='p-links'>
-                            <a href={p.sourceCode}>Source code</a>
+                            {p.sourceCode && <a href={p.sourceCode}>Source code</a>}
+                            {p.livePreview && <a href={p.livePreview}>{p.previewLabel || 'Demo'}</a>}
                           </p>
                         )}
                       </div>

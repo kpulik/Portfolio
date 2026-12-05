@@ -9,9 +9,10 @@ const header = {
 // About section
 const about = {
   name: 'Kevin Pulikkottil',
-  role: 'Computer Science Graduate',
+  role: 'Cybersecurity, software engineering, and local AI',
+  status: 'Incoming UIUC MCS · Spring 2027',
   description:
-    'Computer Science graduate from UT Dallas, based in San Jose, CA, focused on cybersecurity and software engineering. CompTIA Security+ certified, with experience building detection engineering tools, security APIs, and an OP-TEE vehicle communications prototype. Open to entry-level cybersecurity and software engineering roles. Starting an in-person Master of Computer Science at UIUC in spring 2027.',
+    'I build tools for security operations and local AI, from log detection and incident triage to model discovery on personal hardware. I earned my B.S. in Computer Science at UT Dallas, hold CompTIA Security+, and start the on-campus Master of Computer Science at UIUC in Spring 2027.',
   resume: '/Portfolio/Kevin_Pulikkottil_Resume.pdf?v=20261104', // Version the link when replacing the PDF
   social: {
     linkedin: 'https://www.linkedin.com/in/kpulik/', // LinkedIn profile link
@@ -26,9 +27,26 @@ const projects = [
   {
     name: 'AutoSIEM — Detection Engineering & SOC Investigation',
     description:
-      'Developed an open-source SIEM MVP with MITRE ATT&CK-mapped rules, seven UEBA signals, entity risk scoring, and 24-hour incident correlation. Built log ingestion for Syslog/CEF, Okta, Entra ID, GitHub, and AWS CloudTrail, with role-based access controls, auditable triage, and approval-gated AI response proposals. Integrated Sigma detection content.',
-    stack: ['Python', 'SQLite', 'SIEM', 'Sigma', 'MITRE ATT&CK', 'UEBA'],
+      'Built a Python SIEM MVP that turns logs from multiple systems into incidents an analyst can investigate. It combines Sigma rules, MITRE ATT&CK mappings, behavioral signals, and entity risk scoring. The AI analyst proposes responses for human approval. SQLite is the default, with an optional PostgreSQL control plane.',
+    stack: ['Python', 'FastAPI', 'SQLite', 'PostgreSQL', 'Sigma', 'MITRE ATT&CK'],
     sourceCode: 'https://github.com/kpulik/autosiem',
+    livePreview: '',
+  },
+  {
+    name: 'ATLAS — Incident Investigation Workspace',
+    description:
+      'Built a local-first workspace for investigating incidents and tracing findings back to their sources. The public demo uses a synthetic checkout incident to show role-filtered evidence, versioned records, and a saved report with citations.',
+    stack: ['Python', 'React', 'Local LLMs', 'Retrieval'],
+    sourceCode: 'https://github.com/kpulik/atlas-company-brain',
+    livePreview: 'https://devpost.com/software/atlas-80em3l',
+    previewLabel: 'Devpost demo',
+  },
+  {
+    name: 'Model Store for DeepSeek Harness',
+    description:
+      'Built a plugin to find Hugging Face models and estimate which downloadable variants fit the host’s memory. It compares GGUF, MLX, and Safetensors variants, verifies downloaded files, and opens the selected model in a local chat.',
+    stack: ['Local AI', 'Hugging Face', 'GGUF', 'MLX'],
+    sourceCode: 'https://github.com/kpulik/dsh-model-store',
     livePreview: '',
   },
   {
@@ -42,7 +60,7 @@ const projects = [
   {
     name: 'Toyota Secure Vehicle Communications',
     description:
-      'Engineered X448 ECDH key exchange in an OP-TEE Trusted Application on Arm64 QEMU for rekey-capable EV-to-charger sessions in an ISO 15118-20 prototype. Stabilized X.509 certificates by removing a custom CMAC extension, resolved Arm64 build failures, and developed a browser dashboard demonstrating man-in-the-middle attack detection with a Raspberry Pi attacker node at UTDesign EXPO.',
+      'Fixed intermittent X.509 certificate validation in a team EV-to-charger security prototype. I traced the certificate path across the OP-TEE app, builder, parser, and verifier, then confirmed that certificates validated across fresh sessions.',
     image: '/Portfolio/img/toyota-logo.svg',
     stack: ['C/C++', 'Python', 'Arm64 QEMU', 'TEE', 'X448'],
     sourceCode: '',
@@ -163,12 +181,12 @@ const skills = skillCategories.flatMap(({ items }) => items)
 // Experience section - Work and Volunteering
 const experience = [
   {
-    title: 'Vehicle Cybersecurity Engineer, Embedded Security Project',
+    title: 'Embedded Security, University Capstone',
     company: 'Toyota Tsusho Systems-sponsored UTDesign Capstone',
     location: 'The University of Texas at Dallas',
     date: 'Jan 2026 - May 2026',
     description:
-      'Engineered an X448 ECDH key exchange in an OP-TEE Trusted Application on Arm64 QEMU for an ISO 15118-20 prototype. Stabilized X.509 certificate generation and validation by removing a custom CMAC extension across the builder, parser, verifier, and Trusted Application. Resolved Arm64 build failures across four source files, helped automate rebuilds and testing, and presented a live attack-detection dashboard to corporate stakeholders at UTDesign EXPO.',
+      'Owned the X.509 certificate fix for the team’s ISO 15118-20 prototype. Traced validation across the builder, parser, verifier, and OP-TEE Trusted Application on Arm64 QEMU, removed an extension that changed across sessions, and verified that certificates validated across fresh sessions. The team demonstrated the prototype at UTDesign EXPO.',
   },
   {
     title: 'AI Research Program Participant',
@@ -215,6 +233,16 @@ const contact = {
 
 // Open Source Contributions section
 const contributions = [
+  {
+    project: 'Unsloth Studio — Qwen4 on MLX',
+    projectUrl: 'https://github.com/unslothai/unsloth',
+    description:
+      'Proposed native Qwen4 reasoning controls and tool support on MLX, with regression coverage for capability detection and tool-result replay.',
+    pr: 'https://github.com/unslothai/unsloth/pull/21480',
+    prNumber: 21480,
+    issue: 'https://github.com/unslothai/unsloth/issues/21475',
+    stack: ['Python', 'MLX', 'Inference', 'Pytest'],
+  },
   {
     project: 'MemPalace — EmbeddingGemma 2 & Media Retrieval',
     projectUrl: 'https://github.com/MemPalace/mempalace',
