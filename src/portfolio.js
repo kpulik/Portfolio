@@ -237,7 +237,7 @@ const contributions = [
     project: 'Unsloth Studio — Qwen4 on MLX',
     projectUrl: 'https://github.com/unslothai/unsloth',
     description:
-      'Added native Qwen4 reasoning controls and tool calling on MLX. Merged upstream with regression tests for capability detection and tool-result replay.',
+      'Added native Qwen4 tool calling on MLX. Merged upstream with regression tests for tool capability detection and reasoning replay during tool calls.',
     pr: 'https://github.com/unslothai/unsloth/pull/21480',
     prNumber: 21480,
     issue: 'https://github.com/unslothai/unsloth/issues/21475',
